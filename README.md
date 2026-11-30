@@ -32,16 +32,7 @@ Le service worker demande HTTPS ou localhost. Il faut ouvrir la page une premiè
 
 ## Centre de gestion Konekt+
 
-- Le centre privé est disponible à `/admin.html` après déploiement du build. Il reprend l’authentification Supabase et refuse l’accès à tout compte qui n’est pas inscrit comme administrateur.
-- Appliquez la migration `202611300040_platform_operations_center.sql` depuis le SQL Editor Supabase. Ajoutez ensuite votre compte avec cette requête en remplaçant l’adresse par celle utilisée pour vous connecter :
-
-      insert into public.platform_admins(user_id, alert_email)
-      select id, email from auth.users where lower(email) = lower('VOTRE-EMAIL')
-      on conflict (user_id) do update set alert_email = excluded.alert_email;
-
-- Les contrôles web, base, Auth, Storage et Realtime tournent chaque minute pendant qu’un administrateur garde le centre ouvert. Les pannes et rétablissements sont historisés. Les erreurs JavaScript des utilisateurs connectés sont remontées en diagnostics, avec limitation de débit et filtrage des secrets courants.
-- Pour recevoir aussi les alertes par e-mail, déployez `supabase/functions/admin-alert-email` puis configurez les secrets Supabase `RESEND_API_KEY` et `ALERT_FROM_EMAIL` (adresse d’expédition vérifiée chez Resend). Aucun abonnement n’est créé par le code. Sans ces secrets, le centre conserve les incidents et indique que l’e-mail n’a pas pu partir.
-- Cette supervision depuis le navigateur s’interrompt quand le centre est fermé. Pour une alerte continue 24 h/24, il faudra ensuite un moniteur externe ou une tâche planifiée côté hébergement.
+Le centre est un **site séparé** du produit Konekt+. Son code et les étapes de publication indépendantes se trouvent dans [`operations-center/`](operations-center/README.md). Le site de gestion et l’application peuvent avoir des URL Netlify distinctes tout en observant le même projet Supabase. La migration SQL partagée reste dans `supabase/migrations/`.
 
 
 ## Amitiés, Hubs et apparence
