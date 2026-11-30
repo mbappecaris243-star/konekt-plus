@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Konekt+</string>
+    <string name="title_activity_main">Konekt+</string>
+    <string name="package_name">com.konekt.plus</string>
+    <string name="custom_url_scheme">com.konekt.plus</string>
+</resources>

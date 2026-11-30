@@ -1,0 +1,10 @@
+{
+  "appId": "com.konekt.plus",
+  "appName": "Konekt+",
+  "webDir": "dist",
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

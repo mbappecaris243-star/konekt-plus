@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Konekt+ · Messagerie et salons",
+  "short_name": "Konekt+",
+  "description": "Retrouve tes amis, discute, appelle et retrouve-toi dans les salons Konekt+.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#22283a",
+  "background_color": "#141a28",
+  "icons": [
+    {"src": "/konekt-logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/konekt-logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

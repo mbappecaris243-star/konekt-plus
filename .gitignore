@@ -1,0 +1,34 @@
+node_modules/
+.pnpm-store/
+dist/
+.env*
+!.env.example
+android/app/google-services.json
+*.p8
+*.mobileprovision
+
+
+# Local secrets and developer/runtime data
+.env*
+!.env.example
+.codex-tmp/
+.openai/
+node-compile-cache/
+supabase/.temp/
+
+# Generated packages and release bundles
+*.zip
+android/app/src/main/assets/public/
+ios/App/App/public/
+android/app/build/
+ios/DerivedData/
+outputs/
+deliverables-*/
+
+# Platform credentials
+android/app/google-services.json
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.p8

@@ -1,0 +1,2 @@
+[functions.native-call-status]
+verify_jwt = false
