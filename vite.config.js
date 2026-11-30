@@ -2,13 +2,14 @@ import {defineConfig} from 'vite'
 import {createHash} from 'node:crypto'
 
 export default defineConfig({
-  build: {target:'safari12'},
+  build: {target:'safari12', rollupOptions:{input:{main:'index.html',admin:'admin.html'}}},
   server: {host:'127.0.0.1'},
   plugins: [{
     name:'konekt-offline-shell',
     generateBundle: {order:'post', handler(_options,bundle) {
       const paths = [...Object.keys(bundle).filter(name => name !== 'runtime-config.js').map(name => '/' + name), '/salon.webp', '/site.webmanifest', '/konekt-logo-192.png', '/konekt-logo-512.png']
       if (!paths.includes('/index.html')) paths.push('/index.html')
+      if (!paths.includes('/admin.html')) paths.push('/admin.html')
       const shellMaterial = paths.map(path => {
         const asset = bundle[path.slice(1)]
         if (!asset) return path
@@ -30,7 +31,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.open(key).then(cache => cache.match('/index.html'))));
+    event.respondWith(fetch(event.request).catch(() => caches.open(key).then(cache => cache.match(url.pathname === '/admin.html' ? '/admin.html' : '/index.html'))));
   } else if (paths.includes(url.pathname)) {
     event.respondWith(caches.open(key).then(cache => cache.match(url.pathname)).then(hit => hit || fetch(event.request)));
   }
@@ -49,7 +50,7 @@ self.addEventListener('push', event => {
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const target = new URL(event.notification.data && event.notification.data.url || '/', self.location.origin).href;
+    const target = new URL(event.notification.data && event.notification.data.url || '/', self.location.origin).href;
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
     for (const client of clients) if ('focus' in client) { client.navigate(target); return client.focus(); }
     return self.clients.openWindow(target);

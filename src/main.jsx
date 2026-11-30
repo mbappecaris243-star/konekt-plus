@@ -6,6 +6,7 @@ import {demoMode,demoUser,hydrateDemoStories,labels,lock,messageTime,newId,packs
 import {balance,enqueue,settleDemo} from './credits.js'
 import {Appearance,Directory,Face,Lounge,appThemes,applicationWallpaper,colors,defaults,display,samples} from './social.jsx'
 import './style.css'
+import './diagnostics.js'
 import './glass.css'
 import './world.css'
 import {AvatarEditor,avatarDefault,isColor} from './avatar.jsx'

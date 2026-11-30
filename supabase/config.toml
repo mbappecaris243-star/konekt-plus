@@ -1,2 +1,5 @@
 [functions.native-call-status]
 verify_jwt = false
+
+[functions.admin-alert-email]
+verify_jwt = true

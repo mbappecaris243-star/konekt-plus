@@ -30,6 +30,19 @@ Le service worker demande HTTPS ou localhost. Il faut ouvrir la page une premiè
 4. Réglez la limite d’envoi Storage en fonction de votre plan et de la taille souhaitée. Pour un hôte Storage personnalisé, indiquez l’URL TUS complète dans `VITE_SUPABASE_TUS_URL`.
 5. Ouvrez deux sessions distinctes, inscrivez deux comptes, puis clique sur **Ajouter une personne**. Cherche le nom du second compte ou son identifiant affiché dans **Mon compte**. Sélectionne la catégorie puis le résultat pour ouvrir la discussion.
 
+## Centre de gestion Konekt+
+
+- Le centre privé est disponible à `/admin.html` après déploiement du build. Il reprend l’authentification Supabase et refuse l’accès à tout compte qui n’est pas inscrit comme administrateur.
+- Appliquez la migration `202611300040_platform_operations_center.sql` depuis le SQL Editor Supabase. Ajoutez ensuite votre compte avec cette requête en remplaçant l’adresse par celle utilisée pour vous connecter :
+
+      insert into public.platform_admins(user_id, alert_email)
+      select id, email from auth.users where lower(email) = lower('VOTRE-EMAIL')
+      on conflict (user_id) do update set alert_email = excluded.alert_email;
+
+- Les contrôles web, base, Auth, Storage et Realtime tournent chaque minute pendant qu’un administrateur garde le centre ouvert. Les pannes et rétablissements sont historisés. Les erreurs JavaScript des utilisateurs connectés sont remontées en diagnostics, avec limitation de débit et filtrage des secrets courants.
+- Pour recevoir aussi les alertes par e-mail, déployez `supabase/functions/admin-alert-email` puis configurez les secrets Supabase `RESEND_API_KEY` et `ALERT_FROM_EMAIL` (adresse d’expédition vérifiée chez Resend). Aucun abonnement n’est créé par le code. Sans ces secrets, le centre conserve les incidents et indique que l’e-mail n’a pas pu partir.
+- Cette supervision depuis le navigateur s’interrompt quand le centre est fermé. Pour une alerte continue 24 h/24, il faudra ensuite un moniteur externe ou une tâche planifiée côté hébergement.
+
 
 ## Amitiés, Hubs et apparence
 
