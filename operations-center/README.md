@@ -21,3 +21,17 @@ Dans Netlify, crée un nouveau site depuis le dépôt GitHub `mbappecaris243-sta
 4. Connecte-toi au site de gestion avec le compte administrateur. Les contrôles se répètent chaque minute tant que le centre reste ouvert.
 
 Le contrôle depuis le navigateur s’arrête à la fermeture du centre. Une surveillance 24 h/24 demandera un moniteur externe ou une tâche planifiée côté serveur.
+
+## Statistiques et contrôle audio
+
+Exécute ensuite `supabase/migrations/202611300041_platform_observability.sql` dans le SQL Editor du même projet Konekt+. Elle ajoute des indicateurs agrégés (comptes, présence récente, salons, volumes de messages/stories) ainsi que la liste des partages audio actifs et l’action administrateur d’arrêt d’une diffusion. Elle ne donne accès ni aux mots de passe ni au contenu des conversations.
+
+La durée exacte d’utilisation par compte n’est pas enregistrée par Konekt+ et ne peut donc pas être reconstituée. Le tableau montre la présence récente, pas des heures d’usage individuelles.
+
+Le centre doit être redéployé après la mise à jour du dépôt GitHub. La nouvelle migration SQL doit être exécutée séparément dans Supabase pour activer les statistiques et le contrôle audio.
+
+## Activation des modules ajoutés
+
+La migration `supabase/migrations/202611300041_platform_observability.sql` active les statistiques agrégées, les tendances sur 7 jours, les diffusions audio actives, l’arrêt administrateur synchronisé et la boîte de demandes au service client. Exécute-la dans le SQL Editor Supabase **après** la migration 040 déjà appliquée. Elle ne donne accès ni aux mots de passe ni au contenu des conversations.
+
+Les heures exactes d’utilisation par compte ne sont pas enregistrées. Le tableau affiche les comptes vus récemment et les volumes globaux, sans inventer des durées individuelles. Les demandes de support sont envoyées depuis Paramètres du compte → Contacter le service client. Le lien « Mot de passe oublié » envoie un e-mail de récupération ; le centre ne voit jamais le mot de passe.
